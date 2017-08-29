@@ -97,7 +97,7 @@ System.config({
 If you are using the Angular CLI to bundle and serve your application (using `ng serve`). 
 
 ```terminal
-yarn install @angular/flex-layout-builds
+yarn add @angular/flex-layout-builds --save
 ```
 
 Next, modify your `app.module.ts` to use the `FlexLayoutModule`:
