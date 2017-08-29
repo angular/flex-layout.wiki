@@ -30,7 +30,7 @@ The new command creates a project with a build system for your Angular app.
 npm install @angular/flex-layout --save
 ```
 
-This ^ installs the most recent npm release of Flex-Layout.
+>  This ^ installs the most recent npm release of Flex-Layout.
 
 ```bash
 npm install https://github.com/angular/flex-layout-builds --save
