@@ -1,7 +1,7 @@
 ### NPM Install
 
 ```terminal
-npm install @angular/flex-layout-builds -saveDev
+npm install https://github.com/angular/flex-layout-builds --save
 ```
 
 > Note: this installs a nightly build required for Angular 4.x; until Beta.9 is released.
