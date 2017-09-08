@@ -31,7 +31,7 @@ Live Demo:
 
 Source Code:
 
-<a href="https://github.com/angular/flex-layout/blob/master/src/demo-app/demo-app-module.ts#L28" target="_blank" >
+<a href="https://github.com/angular/flex-layout/blob/master/src/demo-app/app/stack-overflow/columnSpan.demo.ts#L28" target="_blank" >
 <img src="https://cloud.githubusercontent.com/assets/210413/24045169/247bad3c-0aec-11e7-827a-6ece0775ff39.jpg" alt="Feature Source" >
 </img>
 </a>
