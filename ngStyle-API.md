@@ -9,6 +9,10 @@ The styles are updated according to the value of the expression evaluation:
  *  - keys are style names with an optional `.<unit>` suffix (ie 'top.px', 'font-style.em'),
  *  - values are the values assigned to those properties (expressed in the given unit).
 
+### ngStyle Enhancements 
+
+ *  Supports merging `style` key-values into non-responsive `[ngStyle]` options
+ *  Supports responsive `[ngStyle.<alias>]` usages; see belwo
 
 ```html
 <some-element 
