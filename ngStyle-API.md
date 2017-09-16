@@ -36,7 +36,7 @@ The Flex-Layout **ngClass** adds responsive features to also add/remove CSS styl
 ```html
 <some-element 
     [ngStyle]="font-size:12px; color:black; text-align:left;"
-    [style.sm]="{'font-size': '16px', color: '#a63db8', 'text-align': 'center'}"
+    [ngStyle.sm]="{'font-size': '16px', color: '#a63db8', 'text-align': 'center'}"
     ngStyle.md="font-size: 24px; color : #0000ff; text-align: right;">
 ...
 </some-elment>
