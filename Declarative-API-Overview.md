@@ -43,7 +43,7 @@ An important [fundamental] concept is understanding which APIs are used on DOM *
 |  fxHide           | TRUE \|  FALSE \|  0 \|  ""                                                      |     
 |  fxShow           | TRUE \|  FALSE \|  0 \|  ""                                                      |     
 |  ngClass          | @see [ngClass](https://angular.io/docs/ts/latest/api/common/index/NgClass-directive.html)                                                      |     
-|  [ngStyle](https://github.com/angular/flex-layout/wiki/ngStyle-API)          | @extends [ngStyle] core (https://angular.io/docs/ts/latest/api/common/index/NgStyle-directive.html)                                                      |      
+|  [ngStyle](https://github.com/angular/flex-layout/wiki/ngStyle-API)          | @extends [ngStyle](https://angular.io/docs/ts/latest/api/common/index/NgStyle-directive.html) core                                                      |      
 
 
 <br/>
