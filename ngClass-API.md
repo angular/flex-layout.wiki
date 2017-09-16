@@ -7,7 +7,7 @@ Developers using the `class` selector should note that classname assignments wit
 For example:
 
 ```html
-<div class="class0" class.xs="class1 class2"></div>
+<div class="class0" ngClass.xs="class1 class2"></div>
 ```
 By default the **div** will have only the `class0` classname assigned. 
 
