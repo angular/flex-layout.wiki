@@ -39,11 +39,12 @@ The Flex-Layout **ngClass** adds responsive features to also add/remove CSS clas
 ##### Example #1:
 
 ```html
-      <div
-        ngClass="first second" 
-        [ngClass.xs]="{'first':false, 'third':true}"
-        [ngClass.sm]="{'first':true, 'second':true}"
-      >TESTING</div>
+<div
+   ngClass="first second" 
+   [ngClass.xs]="{'first':false, 'third':true}"
+   [ngClass.sm]="{'first':true, 'second':true}" >
+      TESTING
+</div>
 ```
 
 ![class](https://user-images.githubusercontent.com/210413/30512759-d3bb1e18-9abb-11e7-9dbf-4f9d8ca89ba9.jpg)
