@@ -67,26 +67,6 @@ The Flex-Layout **ngClass** adds responsive features to also add/remove CSS clas
 >  See [Plunker Demo](https://plnkr.co/edit/fEyAnpoFQzXiPa6HTZlt?p=preview)
 
 
-```html
-
-
-
-
-<some-element 
-              [ngClass]="['first', 'second']" 
-              ngClass.gt-xs="third" > </some-element>
-
-Here ^, for `sm` or larger viewport sizes the resulting <br/>
-host element's class will == 'third'.
-
-Example #3:
-
-<some-element 
-    [ngClass]="{'class1 class2 class3' : true}" 
-    [ngClass.md]="{'class1' : false, 'class4 class5':true}"> 
-</some-element>
-```
-
 #### Merging Classes
 
 Note that the default classes (specified by `class=""` and `ngClass="..."` will be preserved (and merged) into other activation class lists UNLESS the breakpoint has specified that a default class should be removed:
