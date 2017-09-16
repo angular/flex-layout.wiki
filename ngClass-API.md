@@ -36,6 +36,8 @@ The CSS classes are updated as follows, depending on the type of the expression 
 
 The Flex-Layout **ngClass** adds responsive features to also add/remove CSS classes; but only for activated breakpoints.
 
+*  `ngClass.<alias>` ; where alias == `xs` | `sm` | `md` | etc.
+
 ##### Example #1:
 
 ```html
