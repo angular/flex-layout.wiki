@@ -3,7 +3,7 @@ The *@angular/flex-layout* [**ngStyle**](https://github.com/angular/flex-layout/
 ### ngStyle Enhancements 
 
  *  Supports merging `style` key-values into non-responsive `[ngStyle]` options
- *  Supports responsive `[ngStyle.<alias>]` usages; see belwo
+ *  Supports responsive `[ngStyle.<alias>]` usages; see section below
 
 
 ### Standard (non-responsive) Features
