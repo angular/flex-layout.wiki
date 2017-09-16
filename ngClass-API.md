@@ -36,19 +36,40 @@ The CSS classes are updated as follows, depending on the type of the expression 
 
 The Flex-Layout **ngClass** adds responsive features to also add/remove CSS classes; but only for activated breakpoints.
 
+##### Example #1:
 
 ```html
-Example #1:
-<some-element ngClass="first second" 
-              [ngClass.xs]="{'first':false, 'third':true}">  </some-element>
+      <div
+        ngClass="first second" 
+        [ngClass.xs]="{'first':false, 'third':true}"
+        [ngClass.sm]="{'first':true, 'second':true}"
+      >TESTING</div>
+```
 
-For `xs`, the above ^ will:
+![class](https://user-images.githubusercontent.com/210413/30512759-d3bb1e18-9abb-11e7-9dbf-4f9d8ca89ba9.jpg)
 
-*  remove the class='first',
-*  keep the class='second', and
-*  add the class='third'
+>  See [Plunker Demo](https://plnkr.co/edit/86oh19nCBIdpEi6CllmR?p=preview)
 
-Example #2:
+
+##### Example #2:
+
+```html
+      <div
+        ngClass="first second" 
+        [ngClass.xs]="{'first':false, 'third':true}"
+        [ngClass.sm]="{'first':true, 'second':true}"
+      >TESTING</div>
+```
+
+![class](https://user-images.githubusercontent.com/210413/30512759-d3bb1e18-9abb-11e7-9dbf-4f9d8ca89ba9.jpg)
+
+>  See [Plunker Demo](https://plnkr.co/edit/86oh19nCBIdpEi6CllmR?p=preview)
+
+
+```html
+
+
+
 
 <some-element 
               [ngClass]="['first', 'second']" 
