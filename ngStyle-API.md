@@ -26,6 +26,8 @@ The styles are updated according to the value of the expression evaluation:
 </some-element>
 ```
 
+> Note: using `ngStyle` with `style` will cause the initial `style` key/values to be merged into the `ngStyle` options.
+
 ### Responsive Features
 
 The Flex-Layout **ngClass** adds responsive features to also add/remove CSS styles for activated breakpoints.
@@ -33,7 +35,7 @@ The Flex-Layout **ngClass** adds responsive features to also add/remove CSS styl
 
 ```html
 <some-element 
-    style="font-size:12px; color:black; text-align:left;"
+    [ngStyle]="font-size:12px; color:black; text-align:left;"
     [style.sm]="{'font-size': '16px', color: '#a63db8', 'text-align': 'center'}"
     ngStyle.md="font-size: 24px; color : #0000ff; text-align: right;">
 ...
@@ -57,9 +59,10 @@ Below the font size and colors are changed for 'sm' and 'md' breakpoints. Yet fo
 ```html
 <some-element 
     style="font-size:12px; color:black; text-align:left;"
-    [style.sm]="{'font-size': '16px', color: '#a63db8'}"
+    [ngStyle.sm]="{'font-size': '16px', color: '#a63db8'}"
     ngStyle.md="font-size: 24px; color : #0000ff; text-align: right;">
   ...
 </some-elment>
 ```
 
+![sample1](https://user-images.githubusercontent.com/210413/30512495-e974c33a-9ab6-11e7-8dec-9805219baaac.jpg)
