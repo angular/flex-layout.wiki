@@ -57,6 +57,11 @@ The Flex-Layout **ngClass** adds responsive features to also add/remove CSS styl
 </some-element>
 ```
 
+![screen shot 2017-09-15 at 6 04 16 pm](https://user-images.githubusercontent.com/210413/30506288-5adb4cc8-9a40-11e7-9701-e9973a1565f5.png)
+
+
+>  See [Plunker Demo](https://plnkr.co/edit/s4ujRdD2RBkdJEYKxYtJ?p=preview)
+
 #### Merging Styles
 
 Note that the default styles (specified by `style=""` or `ngStyle="..."`) will be preserved (and merged) into other activation class lists UNLESS the breakpoint has specified that a style should be removed (using a null value)
