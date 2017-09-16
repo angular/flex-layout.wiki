@@ -1,6 +1,12 @@
 The *@angular/flex-layout* [**ngStyle**](https://github.com/angular/flex-layout/blob/master/src/lib/flexbox/api/style.ts#L53) directive is a subclass of the *@angular/common* [**ngStyle**](https://github.com/angular/angular/blob/master/modules/@angular/common/src/directives/ng_style.ts#L34) directive. 
 
-### Standard Features
+### ngStyle Enhancements 
+
+ *  Supports merging `style` key-values into non-responsive `[ngStyle]` options
+ *  Supports responsive `[ngStyle.<alias>]` usages; see belwo
+
+
+### Standard (non-responsive) Features
 
 Traditionally **ngStyle** updates an HTML element inline styles (highest specificity):
 
@@ -9,10 +15,6 @@ The styles are updated according to the value of the expression evaluation:
  *  - keys are style names with an optional `.<unit>` suffix (ie 'top.px', 'font-style.em'),
  *  - values are the values assigned to those properties (expressed in the given unit).
 
-### ngStyle Enhancements 
-
- *  Supports merging `style` key-values into non-responsive `[ngStyle]` options
- *  Supports responsive `[ngStyle.<alias>]` usages; see belwo
 
 ```html
 <some-element 
