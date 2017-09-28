@@ -16,7 +16,7 @@
 
 * Templates
   *  [Flex-Layout Template](https://stackblitz.com/edit/angular-flex-layout-seed)
-  *  [Flex-Layout + Material Template](https://stackblitz.com/edit/angular-material-flex-layout-seed?file=app%2Fapp.module.ts)
+  *  [Flex-Layout + Material](https://stackblitz.com/edit/angular-material-flex-layout-seed?file=app%2Fapp.module.ts)
 
 * Learning FlexBox
   *  [CSS Flexbox Reference](http://cssreference.io/flexbox/)
