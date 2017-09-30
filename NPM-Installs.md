@@ -6,7 +6,7 @@ npm install --save @angular/flex-layout@latest
 
 > For recent fixes and code merges that have **not yet been released to NPM**, you should install from HEAD.
 
-### Install from HEAD
+### Install from Nightly Build (HEAD)
 
 You can install latest, nightly builds from master/HEAD using:
 
