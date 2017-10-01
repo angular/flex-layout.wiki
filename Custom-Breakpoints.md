@@ -43,13 +43,13 @@ import { validateSuffixes } from '@angular/flex-layout/utils';
 /**
  * For mobile and tablet, reset ranges
  */
-function updateBreakpoints((it:BreakPoint) => {
-  switch(it.alias) {
-    case 'xs' : it.mediaQuery =  '(max-width: 470px)';   break;
-    case 'sm' : it.mediaQuery =  '(min-width: 471px) and (max-width: 820px)'; break;
+function updateBreakpoints(bp:BreakPoint) {
+  switch(bp.alias) {
+    case 'xs' : bp.mediaQuery =  '(max-width: 470px)';   break;
+    case 'sm' : bp.mediaQuery =  '(min-width: 471px) and (max-width: 820px)'; break;
   }
-  return it;
-})
+  return bp;
+}
 
 @NgModule({
   providers: [
