@@ -5,9 +5,9 @@ Using Flex-Layout with the the Angular CLI is easy.
  ```bash
 # Global
 npm uninstall -g @angular/cli
-npm cache clean
 npm install -g @angular/cli
 ```
+
  
 ## Create a new project
  
