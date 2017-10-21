@@ -17,7 +17,7 @@ npm i github:angular/flex-layout-builds --save
 or 
 
 ```bash
-yarn add angular/flex-layout-builds --save
+yarn add angular/flex-layout-builds#next --save
 ```
 
 ----
