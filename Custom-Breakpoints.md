@@ -131,6 +131,8 @@ Note that any extra **custom aliases** will not be available as selectors UNLESS
 
 <br/>
 
+##### Directive Subclassing
+
 Consider the **`LayoutExtDirective`** class below which provides support for the *print* and *tablet* selectors:
 
 ```js
