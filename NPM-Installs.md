@@ -11,7 +11,7 @@ npm install --save @angular/flex-layout@latest
 You can install latest, nightly builds from master/HEAD using:
 
 ```bash
-npm i github:angular/flex-layout-builds --save
+npm i github:angular/flex-layout-builds#next --save
 ```
 
 or 
