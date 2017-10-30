@@ -2,7 +2,7 @@ The *@angular/flex-layout* [**ngClass**](https://github.com/angular/flex-layout/
 
 ### Standard **`class`** Features 
 
-Developers using the `class` selector should note that classname assignments with this selector (and its responsive versions) are destructive and will overwrite any existing classnames in use.
+Note that the default classes (specified by `class=""` and `ngClass="..."` will be preserved (and merged) into other activation class lists UNLESS the breakpoint has specified that a default class should be removed.
 
 For example:
 
@@ -11,7 +11,7 @@ For example:
 ```
 By default the **div** will have only the `class0` classname assigned. 
 
-*  When the **xs** breakpoint activates, then the div will have `class1` and `class2` assigned but not `class0`.
+*  When the **xs** breakpoint activates, then the div will have `class0 class1 class2` assigned.
 *  When the **xs** breakpoint deactivates, then the div will only have the `class0` name assigned.
 
 ### Standard **`ngClass`** Features 
