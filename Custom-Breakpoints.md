@@ -37,8 +37,12 @@ Developers should build custom providers to override the default **BreakPointReg
 
 ```js
 import { NgModule } from '@angular/core';
-import { DEFAULT_BREAKPOINTS, BreakPoint } from '@angular/flex-layout'
-import { validateSuffixes } from '@angular/flex-layout/utils';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import {
+  DEFAULT_BREAKPOINTS, 
+  BreakPoint,
+  validateSuffixes
+} from '@angular/flex-layout';
 
 /**
  * For mobile and tablet, reset ranges
@@ -52,6 +56,8 @@ function updateBreakpoints(bp:BreakPoint) {
 }
 
 @NgModule({
+  imports : [ FlexLayoutModule ],
+  exports : [ FlexLayoutModule ],
   providers: [
     // register a Custom BREAKPOINT Provider
     {
