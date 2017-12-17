@@ -71,6 +71,7 @@ function updateBreakpoints(bp:BreakPoint) {
 export class MyBreakPointsModule { }
 ```
 
+> Note: because we **`exports : [ FlexLayoutModule ]`**, you only need to import **MyBreakPointsModule** in your app module.
 ---- 
 
 ### Constraints to customization
