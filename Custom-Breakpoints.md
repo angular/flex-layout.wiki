@@ -73,7 +73,9 @@ export class MyBreakPointsModule { }
 
 > Note: because we **`exports : [ FlexLayoutModule ]`**, you only need to import **MyBreakPointsModule** in your app module.
 
-<a href="https://stackblitz.com/edit/angular-fxlayout-custom-breakpoints?file=app/custom-breakpoints.ts" alt="StackBlitz Demo for Custom Breakpoints">
+<br/>
+
+<a href="https://stackblitz.com/edit/angular-fxlayout-custom-breakpoints?file=app/custom-breakpoints.ts" alt="StackBlitz Demo for Custom Breakpoints" target="_blank">
 <img src="https://user-images.githubusercontent.com/210413/34081354-04ac8d8e-e311-11e7-9668-e23694719c6c.png">
 </a>
 
