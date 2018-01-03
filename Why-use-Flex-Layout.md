@@ -10,8 +10,7 @@ In contrast, @angular/flex-layout is a pure-Typescript UI Layout engine with an 
 *  uses HTML markup (aka Layout API) to specify the layout configurations
 *  is independent of Angular Material (v1 or v2).
 *  requires no external stylesheets.
-*  requires Angular v4.1.x or higher.
-*  is currently only available for Angular (v2.x or higher) Applications.
+*  requires Angular v5.x or higher.
 
 <br/>
 
