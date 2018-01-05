@@ -1,4 +1,4 @@
-The [**fxLayoutGap** directive](https://github.com/angular/flex-layout/blob/master/src/lib/flexbox/api/layout-gap.tst#L38) should be used on to specify margin gaps on children within a flexbox container (e.g. nested within a fxLayout container).
+The [**fxLayoutGap** directive](https://github.com/angular/flex-layout/blob/master/src/lib/flexbox/api/layout-gap.tst#L38) should be used to specify margin gaps on children within a flexbox container (e.g. nested within a fxLayout container).
 
 *  `margin-right` used when the parent container `flex-direction` == "row" 
 *  `margin-bottom` used when the parent container `flex-direction` == "column" 
