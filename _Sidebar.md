@@ -11,6 +11,7 @@
   *  [Custom Breakpoints](https://github.com/angular/flex-layout/wiki/Custom-Breakpoints)
   *  [Best Performance](https://github.com/angular/flex-layout/wiki/Best-Performance)
 * Demos 
+  *  [Build Demos](https://github.com/angular/flex-layout/blob/master/docs/documentation/Live-Demos.md)
   *  [Live Online](https://tburleson-layouts-demos.firebaseapp.com/)
   *  [Source Code](https://github.com/angular/flex-layout/blob/master/src/demo-app/demo-app-module.ts#L28)
 
