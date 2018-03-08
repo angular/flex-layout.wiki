@@ -10,6 +10,8 @@
   * [API Documentation](https://github.com/angular/flex-layout/wiki/API-Documentation)
   * [Custom Breakpoints](https://github.com/angular/flex-layout/wiki/Custom-Breakpoints)
   * [Best Performance](https://github.com/angular/flex-layout/wiki/Best-Performance)
+  * [Using SSR](https://github.com/angular/flex-layout/wiki/Using-SSR-with-Flex-Layout)
+
 * Demos 
   * [Live Online](https://tburleson-layouts-demos.firebaseapp.com/)
   * [Source Code](https://github.com/angular/flex-layout/blob/master/src/demo-app/demo-app-module.ts#L28)
