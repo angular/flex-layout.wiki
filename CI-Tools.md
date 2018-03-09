@@ -1,7 +1,12 @@
 ### Continuous Integration (CI) Tools
 
-Flex Layout has, as of Mar 9, 2018, switched to an independent license of BrowserStack. This was done to ensure that PRs and builds on the Flex Layout repository don't timeout due to overuse of the Angular core license.
 
-The library is also in the process of migrating to Circle CI as part of our CI toolchain. This will work in tandem with Travis CI to handle all of our builds as we migrate to building with Bazel.
+Due to overuse of the Angular core license and loads on the Angular BrowserStack license, Flex-Layout has switched to an independent license of BrowserStack. This was will facilitate more stable CI testing [with PRs and builds] and avoid the excessive *timeouts* occurring with the Angular core license.
+
+> This is a temporary solution only; started on March 9, 2018.
+
+##### Building with Bazel
+
+As part of efforts to migrate to building with Bazel, Flex-Layout is also migrating to CircleCI as part of our the libraries continuous integration toolset. This will work in tandem with Travis CI to handle all of our builds as we migrate to building with Bazel.
 
 More updates on our build process will be posted here as they're available.
