@@ -7,6 +7,6 @@ Due to overuse of the Angular core license and loads on the Angular BrowserStack
 
 ##### Building with Bazel
 
-As part of efforts to migrate to building with Bazel, Flex-Layout is also migrating to CircleCI as part of our the libraries continuous integration toolset. This will work in tandem with Travis CI to handle all of our builds as we migrate to building with Bazel.
+As part of efforts to migrate to building with Bazel, Flex-Layout is also migrating to CircleCI as part of the library's continuous integration toolset. This will work in tandem with Travis CI to handle all of our builds during the migration period.
 
 More updates on our build process will be posted here as they're available.
