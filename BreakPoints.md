@@ -148,8 +148,13 @@ import {ShowHideDirective, MediaMonitor, negativeOf} from '@angular/flex-layout'
   selector: `[fxHide.xs.print]`
 })
 export class CustomShowHideDirective extends ShowHideDirective {
-  constructor(monitor: MediaMonitor, elRef: ElementRef, renderer: Renderer2) {
-    super(monitor, elRef, renderer);
+  constructor(monitor: MediaMonitor,
+              @Optional() @Self() protected layout: LayoutDirective,
+              protected elRef: ElementRef,
+              protected styleUtils: StyleUtils,
+              @Inject(PLATFORM_ID) protected platformId: Object,
+              @Optional() @Inject(SERVER_TOKEN) protected serverModuleLoaded: boolean) {
+    super(monitor, layout, elRef, styleUtils, platformId, serverModuleLoaded);
   }
 
   @Input('fxHide.xs.print')
