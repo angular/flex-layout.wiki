@@ -141,8 +141,8 @@ To enable these custom, **responsive selectors**, developers must **extend** the
 `LayoutDirective` as follows.
 
 ```typescript
-import {Directive, ElementRef, Input, Renderer2} from '@angular/core';
-import {ShowHideDirective, MediaMonitor, negativeOf} from '@angular/flex-layout';
+import {Directive, ElementRef, Input, Optional, Self, Inject, PLATFORM_ID} from '@angular/core';
+import {ShowHideDirective, MediaMonitor, negativeOf, SERVER_TOKEN} from '@angular/flex-layout';
 
 @Directive({
   selector: `[fxHide.xs.print]`
