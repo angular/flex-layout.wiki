@@ -93,10 +93,6 @@ Shown below is an example of a non-trivial layout using various **fxFlex** optio
 **fxFlex** also auto-assign additional stylings, dependent upon the fxFlex value used and the layout, main-axis direction:
 
 * **box-sizing** : `border-box`
-* **max-width**: when direction == `row` and use fixed sizes+shrink or `0%`
-* **max-height**: when direction == `column` and use fixed sizes or `0%` 
-* **min-width**: when direction == `row` and use fixed sizes+grow or `0%`
-* **min-height**: when direction == `column` and use fixed sizes+grow or `0%`
 
 When a parent **fxLayout** container changes flow-direction, the **fxFlex** directive will automatically update the 
 element's inline-styling with corrected stylings.
