@@ -37,7 +37,7 @@ regarding mediaQuery activations.
 
 ```typescript
 import {Component, OnDestroy} from '@angular/core';
-import {Subscription} from 'rxjs/Subscription';
+import {Subscription} from 'rxjs';
 import {MediaChange, ObservableMedia} from '@angular/flex-layout';
 
 @Component({
@@ -91,8 +91,8 @@ Use the `.asObservable()` accessor method to access the **Observable** and use *
 
 ```typescript
 import {Component} from '@angular/core';
-import {Subscription} from 'rxjs/Subscription';
-import {filter} from 'rxjs/operators/filter';
+import {Subscription} from 'rxjs';
+import {filter} from 'rxjs/operators';
 
 import {MediaChange, ObservableMedia} from "@angular/flex-layout";
 
