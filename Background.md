@@ -23,7 +23,7 @@ have been implemented using custom Flexbox CSS. These efforts illustrated the ne
 adaptive application.
 
 * [Pesto](https://material-adaptive.firebaseapp.com/pesto/app/dist.html#/home)
-* [Shring](https://material-adaptive.firebaseapp.com/shrine/app/dist.html)
+* [Shrine](https://material-adaptive.firebaseapp.com/shrine/app/dist.html)
 
 ![screen shot 2016-11-05 at 7 26 56 am](https://cloud.githubusercontent.com/assets/210413/20029970/44c16d64-a329-11e6-9a9a-bd00561ea936.png)
 
