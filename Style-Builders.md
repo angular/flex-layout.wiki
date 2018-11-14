@@ -10,21 +10,18 @@ To avoid this, we constructed an API that we believe provides the greatest flexi
 
 ```ts
 export abstract class StyleBuilder {
-  abstract buildStyles(input: string, parent?: Object): StyleBuilderOutput;
+  shouldCache = true;
+
+  abstract buildStyles(input: string, parent?: Object): StyleDefinition;
 
   sideEffect(_input: string, _styles: StyleDefinition, _parent?: Object) {
     // This should be a no-op unless an algorithm is provided in a subclass
   }
 }
-
-export interface StyleBuilderOutput {
-  styles: StyleDefinition;
-  shouldCache: boolean;
-}
 ```
 
 * `buildStyles`: this is the main event. All style computation that is destined for the host directive happens here, and is returned in the output. Not only that, but the output from this computation is cached, so if there is no need to regenerate styles for the same input, you don't have to!
-> Note: this can be overridden by specifying `shouldCache: false` in the output options
+* `shouldCache`: a flag that tells the base directive whether or not to store the computed value from `buildStyles` in the cache (and also whether to retrieve it from the cache before generation)
 * `sideEffect`: this is meant as a salve in the event that extra computation is needed that doesn't occur on the main directive, and happens regardless of the caching mechanism. This fires each and every time an input event reaches the `StyleBuilder`
 
 Finally, a note on the `parent` parameter. Each directive as it is built currently requires certain information from its parent that can't be retrieved from dependency injection alone. To resolve this, we pass in a parent object for certain directives that contain vital information. You might find it useful/necessary as well. Please take care in extending the `StyleBuilder`s correctly to ensure the same functionality.
@@ -45,9 +42,6 @@ import {FlexAlignStyleBuilder, StyleBuilder, StyleDefinition} from '@angular/fle
 
 @Injectable()
 export class CustomAlignStyleBuilder extends StyleBuilder {
-	constructor() {
-		super();
-	}
 	buildStyles(input: string): StyleDefinition {
 		return {CUSTOM_CSS};
 	}
