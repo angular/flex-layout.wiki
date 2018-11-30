@@ -1,4 +1,4 @@
-In its most simplistic form, the Angular Layout library is composed of two things: a series of responsive directives and a the logic to generate styles for those directives. For a long time, these elements have been very tightly coupled together, with some configuration options sitting on the main module. However, with the release of v7.0.0-beta.20, we're decoupling this part of the library to allow for greater degrees of freedom for our users.
+In its most simplistic form, the Angular Layout library is composed of two things: a series of responsive directives and the logic to generate styles for those directives. For a long time, these elements have been very tightly coupled together, with some configuration options sitting on the main module. However, with the release of v7.0.0-beta.20, we're decoupling this part of the library to allow for greater degrees of freedom for our users.
 
 > NOTE: This feature is best suited for advanced users; that is, those who want to dig deeper into the library. Understanding style builders is _not_ a requirement for using the library
 
