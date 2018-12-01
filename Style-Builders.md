@@ -70,8 +70,12 @@ To override injected styles, developers implement a custom stylebuilder and use 
 For instance, to override the stylebuilder for `fxFlexAlign`:
 
 ```ts
-import {Injectable, NgModule} from '@angular/core';
-import {FlexAlignStyleBuilder, StyleBuilder, StyleDefinition} from '@angular/flex-layout';
+import { Injectable, NgModule } from '@angular/core';
+import {
+  StyleBuilder, 
+  StyleDefinition
+  FlexAlignStyleBuilder, 
+} from '@angular/flex-layout';
 
 @Injectable()
 export class CustomAlignStyleBuilder extends StyleBuilder {
