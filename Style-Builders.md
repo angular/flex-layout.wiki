@@ -11,12 +11,14 @@ Traditionally developers customize Angular Layout with either:
 import {FlexLayoutModule} from '@angular/flex-layout';
 
 FlexLayoutModule.withConfig({
-    addFlexToParent      : true,
+    addFlexToParent       : true,
     disableVendorPrefixes : true
   }, 
   [breakpoints]
 );
 ```
+
+----
 
 ### Configuration Limitations
 
@@ -35,6 +37,8 @@ Each directive instance would get an event to rebuild the styles and then compil
 And changing the algorithm, of course, would then affect all users. 
 
 The StyleBuilder API resolves these issues and  provides the greatest flexibility and performance to developers without compromising the existing usability of the library.
+
+----
 
 ### StyleBuilder API
 
