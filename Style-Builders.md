@@ -67,7 +67,7 @@ Finally, a note on the `parent` parameter. Some directives may requires informat
 
 1. Full control over the style generation process on an ad-hoc basis, i.e. you don't need to override all directives if you don't want to, you can just override one or two
 2. The ability to handle custom inputs on an organizational/localization level, i.e. different languages for directions in `fxLayoutAlign`, or different keywords, i.e. `cc === center center` in `fxLayoutAlign`
-3. Better performance thanks to new internal memoization [caching mechanism].
+3. Better performance using the new internal memoization [caching mechanism].
 
 #### Usage
 
