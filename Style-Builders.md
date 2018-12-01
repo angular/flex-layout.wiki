@@ -37,7 +37,7 @@ Prior to StyleBuilders, the style generation was hard-coded and non-performant..
 
 Not only is this approach inefficient, it presents a problem if a user user disagrees with the default style-generation algorithm. And subsequent changes to the algorithm, of course, would then affect all users. 
 
-The StyleBuilder API resolves these issues & provides the greatest flexibility and performance without compromising existing usability.
+The **StyleBuilder API** resolves these issues & provides the greatest flexibility and performance without compromising existing usability.
 
 ----
 
