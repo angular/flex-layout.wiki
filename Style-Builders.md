@@ -86,7 +86,7 @@ import {
 @Injectable()
 export class CustomAlignStyleBuilder extends StyleBuilder {
   buildStyles(input: string): StyleDefinition {
-    return {CUSTOM_CSS};
+    return { /** CUSTOM_CSS */ };
   }
 }
 
