@@ -73,7 +73,7 @@ Finally, a note on the `parent` parameter. Some directives may requires informat
 
 To override injected styles, developers implement a custom stylebuilder and use Angular DI to inject an instance of the custom builder instead of the default builder. 
 
-For instance, to override the stylebuilder for `fxFlexAlign`:
+For instance, to override the StyleBuilder for `fxFlexAlign`:
 
 ```ts
 import { Injectable, NgModule } from '@angular/core';
@@ -93,7 +93,7 @@ export class CustomAlignStyleBuilder extends StyleBuilder {
 @NgModule({
   ...,
   providers: [
-    provide: FlexAlignStyleBuilder,    // when default is requested
+    provide : FlexAlignStyleBuilder,    // when default is requested
     useClass: CustomAlignStyleBuilder  // provide instead custom builder
   ]
 })
