@@ -3,7 +3,7 @@ Reduced to a simplistic form, the Angular Layout library is composed of two thin
 * Directives that inject styles [FlexBox CSS or CSSGrid] inline onto DOM elements.
 * Responsive *MediaQuery* features that trigger updates to injected styles based on current viewport size (eg breakpoint).
 
-Traditionally developers customize Angular libraries with either:
+Traditionally developers customize Angular Layout with either:
 
 * Build-time [Custom Directives](https://github.com/angular/flex-layout/wiki/Breakpoints#custom-breakpoints-and-directives)
 * Run-time configuration overrides (eg [Startup Configuration](https://github.com/angular/flex-layout/blob/master/docs/documentation/Configuration.md) )
