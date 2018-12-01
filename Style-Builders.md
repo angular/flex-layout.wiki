@@ -1,12 +1,33 @@
-In its most simplistic form, the Angular Layout library is composed of two things: a series of responsive directives and the logic to generate styles for those directives. For a long time, these elements have been very tightly coupled together, with some configuration options sitting on the main module. However, with the release of v7.0.0-beta.20, we're decoupling this part of the library to allow for greater degrees of freedom for our users.
+Reduced to a simplistic form, the Angular Layout library is composed of two things: 
 
+* Directives that inject styles [FlexBox CSS or CSSGrid] inline onto DOM elements.
+* Responsive *MediaQuery* features that trigger updates to injected styles based on current viewport size (eg breakpoint).
+
+Traditionally developers customize Angular libraries with either:
+
+* Build-time [Custom Directives](https://github.com/angular/flex-layout/wiki/Breakpoints#custom-breakpoints-and-directives)
+* Run-time configuration overrides (eg [Startup Configuration](https://github.com/angular/flex-layout/blob/master/docs/documentation/Configuration.md) )
+```ts
+import {FlexLayoutModule} from '@angular/flex-layout';
+
+FlexLayoutModule.withConfig({
+    addFlexToParent : true,
+    disableVendorPrefixes : true
+  }, 
+  [breakpoints]
+);
+```
+
+Obviously the Runtime overrides are limited... and also prevent the developer from customizing the actually styles that will be injected inline. With the release of v7.0.0-beta.20, however, Angular Layout has introduced the **StyleBuilder** to allow for greater flexibility for developers.
 > NOTE: This feature is best suited for advanced users; that is, those who want to dig deeper into the library. Understanding style builders is _not_ a requirement for using the library
 
-### The API
+### Performance Considerations
 
-Style generation was previously a one-and-done, trigger-then-generate algorithm. A directive would get an event, and then compile styles based on an input on-the-fly, every time. This is not only very inefficient, it presents a problem if one user disagrees with the style generation algorithm, and changing the algorithm would then affect all users.
+Previously the style-generation was non-performant with *trigger 'n generate' algorithm. A Directive would get an event and then compile styles based on an input on-the-fly, **every time**. 
 
-To avoid this, we constructed an API that we believe provides the greatest flexibility and performance to our users without compromising the existing usability of the library.
+Not only is this approach inefficient, it presents a problem if one user disagrees with the style generation algorithm... and changing the algorithm, of course, would then affect all users. To avoid this, we constructed an StyleBuilder API that we believe provides the greatest flexibility and performance to our users without compromising the existing usability of the library.
+
+### StyleBuilder API
 
 ```ts
 export abstract class StyleBuilder {
@@ -20,11 +41,12 @@ export abstract class StyleBuilder {
 }
 ```
 
-* `buildStyles`: this is the main event. All style computation that is destined for the host directive happens here, and is returned in the output. Not only that, but the output from this computation is cached, so if there is no need to regenerate styles for the same input, you don't have to!
+* `buildStyles()`: All style computation that is destined for the host directive happens here, and is returned in the output. Not only that, but the output from this computation is cached, so if there is no need to regenerate styles for the same input, you don't have to!
 * `shouldCache`: a flag that tells the base directive whether or not to store the computed value from `buildStyles` in the cache (and also whether to retrieve it from the cache before generation)
 * `sideEffect`: this is meant as a salve in the event that extra computation is needed that doesn't occur on the main directive, and happens regardless of the caching mechanism. This fires each and every time an input event reaches the `StyleBuilder`
 
-Finally, a note on the `parent` parameter. Each directive as it is built currently requires certain information from its parent that can't be retrieved from dependency injection alone. To resolve this, we pass in a parent object for certain directives that contain vital information. You might find it useful/necessary as well. Please take care in extending the `StyleBuilder`s correctly to ensure the same functionality.
+Finally, a note on the `parent` parameter. Each directive as it is built currently requires certain information from its parent that can't be retrieved from dependency injection alone. To resolve this, we pass in a parent object for certain directives that contain vital information. 
+> Developers should take care in extending the `StyleBuilder`s correctly to ensure the same functionality.
 
 ### Benefits
 
@@ -34,7 +56,9 @@ Finally, a note on the `parent` parameter. Each directive as it is built current
 
 ### Usage
 
-To use the new `StyleBuilder` API, for instance to override `fxFlexAlign`, you would do the following:
+To override injected styles, developers implement a custom stylebuilder and use Angular DI to inject an instance of the custom builder instead of the default builder. 
+
+For instance, to override the stylebuilder for `fxFlexAlign`:
 
 ```ts
 import {Injectable, NgModule} from '@angular/core';
@@ -57,6 +81,4 @@ export class CustomAlignStyleBuilder extends StyleBuilder {
 export class MyAppModule {}
 ```
 
-### Questions/Improvements
-
-Please file an issue or feel free to open a PR. We're very excited about the potential for this API, and we hope you are too 😄 
+This feature provides developers with complete control to intercept and override or enhance injected styles.
