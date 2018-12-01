@@ -35,7 +35,7 @@ Prior to StyleBuilders, the style generation was hard-coded and non-performant..
 *  Each directive instance would get an event to rebuild the styles, and then 
 *  Each directive would generate css styles... **every time**. 
 
-Not only is this approach inefficient, it presents a problem if one user disagrees with the default style generation algorithm. And changing the algorithm, of course, would then affect all users. 
+Not only is this approach inefficient, it presents a problem if a user user disagrees with the default style-generation algorithm. And subsequent changes to the algorithm, of course, would then affect all users. 
 
 The StyleBuilder API resolves these issues and  provides the greatest flexibility and performance to developers without compromising the existing usability of the library.
 
