@@ -18,7 +18,12 @@ FlexLayoutModule.withConfig({
 );
 ```
 
-Obviously the Runtime overrides are limited... and also prevent the developer from customizing the actually styles that will be injected inline. With the release of v7.0.0-beta.20, however, Angular Layout has introduced the **StyleBuilder** to allow for greater flexibility for developers.
+### Configuration Limitations
+
+Obviously the Runtime overrides are limited... and also prevent the developer from customizing the actually styles that will be injected inline. 
+
+With the release of v7.0.0-beta.20, however, Angular Layout has introduced the **StyleBuilder** to allow for greater flexibility for developers.
+
 > NOTE: This feature is best suited for advanced users; that is, those who want to dig deeper into the library. Understanding style builders is _not_ a requirement for using the library
 
 ### Performance Considerations
