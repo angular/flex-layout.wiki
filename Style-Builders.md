@@ -75,17 +75,17 @@ import {FlexAlignStyleBuilder, StyleBuilder, StyleDefinition} from '@angular/fle
 
 @Injectable()
 export class CustomAlignStyleBuilder extends StyleBuilder {
-	buildStyles(input: string): StyleDefinition {
-		return {CUSTOM_CSS};
-	}
+  buildStyles(input: string): StyleDefinition {
+    return {CUSTOM_CSS};
+  }
 }
 
 @NgModule({
-	...,
-	providers: [
-		provide: FlexAlignStyleBuilder,
-		useClass: CustomAlignStyleBuilder
-	]
+  ...,
+  providers: [
+    provide: FlexAlignStyleBuilder,    // when default is requested
+    useClass: CustomAlignStyleBuilder  // provide instead custom builder
+  ]
 })
 export class MyAppModule {}
 ```
