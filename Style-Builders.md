@@ -33,7 +33,7 @@ With the release of v7.0.0-beta.20, however, Angular Layout has introduced the *
 Prior to StyleBuilders, the style generation was hard-coded and non-performant... using a simple *trigger 'n generate* algorithm. 
 
 *  Each directive instance would get an event to rebuild the styles, and then 
-*  Each directive compile styles based on an input on-the-fly... **every time**. 
+*  Each directive would generate css styles... **every time**. 
 
 Not only is this approach inefficient, it presents a problem if one user disagrees with the default style generation algorithm. And changing the algorithm, of course, would then affect all users. 
 
