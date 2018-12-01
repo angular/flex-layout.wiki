@@ -11,7 +11,7 @@ Traditionally developers customize Angular Layout with either:
 import {FlexLayoutModule} from '@angular/flex-layout';
 
 FlexLayoutModule.withConfig({
-    addFlexToParent : true,
+    addFlexToParent      : true,
     disableVendorPrefixes : true
   }, 
   [breakpoints]
