@@ -3,6 +3,8 @@ Reduced to a simplistic form, the Angular Layout library is composed of two thin
 * Directives that inject styles [FlexBox CSS or CSSGrid] inline onto DOM elements.
 * Responsive *MediaQuery* features that trigger updates to injected styles based on current viewport size (eg breakpoint).
 
+### Library Configuration 
+
 Traditionally developers customize Angular Layout with either:
 
 * Build-time [Custom Directives](https://github.com/angular/flex-layout/wiki/Breakpoints#custom-breakpoints-and-directives)
@@ -20,7 +22,7 @@ FlexLayoutModule.withConfig({
 
 ----
 
-### Configuration Limitations
+#### Configuration Limitations
 
 Obviously the Runtime overrides are limited... and also prevent the developer from customizing the actually styles that will be injected inline. 
 
@@ -28,7 +30,7 @@ With the release of v7.0.0-beta.20, however, Angular Layout has introduced the *
 
 > NOTE: This feature is best suited for advanced users; that is, those who want to dig deeper into the library. Understanding style builders is _not_ a requirement for using the library
 
-### Performance Considerations
+#### Performance Considerations
 
 Prior to StyleBuilders, the style generation was hard-coded and non-performant... using a simple *trigger 'n generate* algorithm. 
 
@@ -61,13 +63,13 @@ export abstract class StyleBuilder {
 
 Finally, a note on the `parent` parameter. Some directives may requires information from its parent that can't be retrieved from dependency injection alone. To resolve this, we pass in a parent object for certain directives that contain vital information. 
 
-### Benefits
+#### Benefits
 
 1. Full control over the style generation process on an ad-hoc basis, i.e. you don't need to override all directives if you don't want to, you can just override one or two
 2. The ability to handle custom inputs on an organizational/localization level, i.e. different languages for directions in `fxLayoutAlign`, or different keywords, i.e. `cc === center center` in `fxLayoutAlign`
 3. Better performance thanks to new internal memoization [caching mechanism].
 
-### Usage
+#### Usage
 
 To override injected styles, developers implement a custom stylebuilder and use Angular DI to inject an instance of the custom builder instead of the default builder. 
 
