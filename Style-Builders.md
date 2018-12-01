@@ -24,7 +24,7 @@ FlexLayoutModule.withConfig({
 
 #### Configuration Limitations
 
-Obviously the Runtime overrides are limited... and also prevent the developer from customizing the actually styles that will be injected inline. 
+Obviously the Runtime overrides are limited... and also prevent the developer from customizing the actual styles that will be injected inline. 
 
 With the release of v7.0.0-beta.20, however, Angular Layout has introduced the **StyleBuilder** to allow for greater flexibility for developers.
 
@@ -35,9 +35,9 @@ With the release of v7.0.0-beta.20, however, Angular Layout has introduced the *
 Prior to StyleBuilders, the style generation was hard-coded and non-performant... using a simple *trigger 'n generate* algorithm. 
 
 *  Each directive instance would get an event to rebuild the styles, and then 
-*  Each directive would generate css styles... **every time**. 
+*  Each directive would generate css styles... **every time**
 
-Not only is this approach inefficient, it presents a problem if a user user disagrees with the default style-generation algorithm. And subsequent changes to the algorithm, of course, would then affect all users. 
+Not only is this approach inefficient, it presents a problem if a user disagrees with the default style-generation algorithm. And subsequent changes to the algorithm, of course, would then affect all users. 
 
 The **StyleBuilder API** resolves these issues & provides the greatest flexibility and performance without compromising existing usability.
 
@@ -67,11 +67,11 @@ Finally, a note on the `parent` parameter. Some directives may requires informat
 
 1. Full control over the style generation process on an ad-hoc basis, i.e. you don't need to override all directives if you don't want to, you can just override one or two
 2. The ability to handle custom inputs on an organizational/localization level, i.e. different languages for directions in `fxLayoutAlign`, or different keywords, i.e. `cc === center center` in `fxLayoutAlign`
-3. Better performance using the new internal memoization [caching mechanism].
+3. Better performance using the new internal memoization [caching mechanism]
 
 #### Usage
 
-To override injected styles, developers implement a custom stylebuilder and use Angular DI to inject an instance of the custom builder instead of the default builder. 
+To override injected styles, developers implement a custom `StyleBuilder` and use Angular DI to inject an instance of the custom builder instead of the default builder. 
 
 For instance, to override the StyleBuilder for `fxFlexAlign`:
 
