@@ -58,14 +58,13 @@ export abstract class StyleBuilder {
 * `shouldCache`: a flag that tells the base directive whether or not to store the computed value from `buildStyles` in the cache (and also whether to retrieve it from the cache before generation)
 * `sideEffect`: this is meant as a salve in the event that extra computation is needed that doesn't occur on the main directive, and happens regardless of the caching mechanism. This fires each and every time an input event reaches the `StyleBuilder`
 
-Finally, a note on the `parent` parameter. Each directive as it is built currently requires certain information from its parent that can't be retrieved from dependency injection alone. To resolve this, we pass in a parent object for certain directives that contain vital information. 
-> Developers should take care in extending the `StyleBuilder`s correctly to ensure the same functionality.
+Finally, a note on the `parent` parameter. Some directives may requires information from its parent that can't be retrieved from dependency injection alone. To resolve this, we pass in a parent object for certain directives that contain vital information. 
 
 ### Benefits
 
 1. Full control over the style generation process on an ad-hoc basis, i.e. you don't need to override all directives if you don't want to, you can just override one or two
 2. The ability to handle custom inputs on an organizational/localization level, i.e. different languages for directions in `fxLayoutAlign`, or different keywords, i.e. `cc === center center` in `fxLayoutAlign`
-3. Better performance thanks to the new caching mechanism
+3. Better performance thanks to new internal memoization [caching mechanism].
 
 ### Usage
 
