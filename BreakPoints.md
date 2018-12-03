@@ -92,8 +92,6 @@ To disable the default breakpoints, you simply provide the option in your module
 import {NgModule} from '@angular/core';
 import {FlexLayoutModule} from '@angular/flex-layout';
 
-
-
 @NgModule({
 	imports: [
 		...
@@ -109,13 +107,20 @@ The default value for this breakpoint is false
 
 The orientation breakpoints are a set of breakpoints that detect when a device is in portrait or landscape mode. Flex
 Layout has a set of these that conform to the Material Design spec built-in to the library. They can be found in the 
-`ORIENTATION_BREAKPOINTS` `InjectionToken`. To have these added to the default breakpoints, you can provide the token
-`ADD_ORIENTATION_BREAKPOINTS` to your app as follows:
+`ORIENTATION_BREAKPOINTS` `InjectionToken`. To have these added to the default breakpoints, you can provide the option
+in your module definition as follows:
 
 ```typescript
-import {ADD_ORIENTATION_BREAKPOINTS} from '@angular/flex-layout';
+import {NgModule} from '@angular/core';
+import {FlexLayoutModule} from '@angular/flex-layout';
 
-{provide: ADD_ORIENTATION_BREAKPOINTS, useValue: true}
+@NgModule({
+	imports: [
+		...
+		FlexLayoutModule.withConfig({addOrientationBps: true}),
+	]
+})
+export class AppModule {}
 ```
 
 The default value for this breakpoint is false
