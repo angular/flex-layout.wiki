@@ -86,12 +86,21 @@ all you need.
 
 ### Disabling the default breakpoints
 
-To disable the default breakpoints, you simply provide the new **DISABLE_DEFAULT_BREAKPOINTS** token as follows:
+To disable the default breakpoints, you simply provide the option in your module definition:
 
 ```typescript
-import {DISABLE_DEFAULT_BREAKPOINTS} from '@angular/flex-layout';
+import {NgModule} from '@angular/core';
+import {FlexLayoutModule} from '@angular/flex-layout';
 
-{provide: DISABLE_DEFAULT_BREAKPOINTS, useValue: true}
+
+
+@NgModule({
+	imports: [
+		...
+		FlexLayoutModule.withConfig({disableDefaultBps: true}),
+	]
+})
+export class AppModule {}
 ```
 
 The default value for this breakpoint is false
