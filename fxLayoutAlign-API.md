@@ -18,9 +18,9 @@ container
 | Value | Equivalent CSS | 
 | ----- | -------------- |
 |  `(default)`     | `justify-content: flex-start`    |
-|  `start`         | `justify-content: flex-start`    |
+|  `start` or `flex-start`         | `justify-content: flex-start`    |
 |  `center`        | `justify-content: center`        |
-|  `end`           | `justify-content: flex-end`      |
+|  `end` or `flex-end`          | `justify-content: flex-end`      |
 |  `space-around`  | `justify-content: space-around`  |
 |  `space-between` | `justify-content: space-between` |
 |  `space-evenly`  | `justify-content: space-evenly`  |
@@ -30,9 +30,9 @@ container
 | Value | Equivalent CSS | 
 | ----- | -------------- |
 |  `(default)`     | `align-items: stretch; align-content: stretch`                     |
-|  `start`         | `align-items: flex-start; align-content: flex-start`               |
+|  `start` or `flex-start`         | `align-items: flex-start; align-content: flex-start`               |
 |  `center`        | `align-items: center; align-content: center`                       |
-|  `end`           | `align-items: flex-end; align-content: flex-end`                   |
+|  `end` or `flex-end`          | `align-items: flex-end; align-content: flex-end`                   |
 |  `space-around`  | `align-items: space-around; align-content: space-around`           |
 |  `space-between` | `align-items: space-between; align-content: space-between`         |
 |  `stretch`       | `max-width: 100% if flex-direction: column; else max-height: 100%` |
