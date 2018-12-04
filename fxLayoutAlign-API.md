@@ -35,8 +35,8 @@ container
 |  `end`           | `align-items: flex-end; align-content: flex-end`                   |
 |  `space-around`  | `align-items: space-around; align-content: space-around`           |
 |  `space-between` | `align-items: space-between; align-content: space-between`         |
-|  `space-evenly`  | `align-items: space-evenly; align-content: space-evenly`           |
 |  `stretch`       | `max-width: 100% if flex-direction: column; else max-height: 100%` |
+|  `baseline`      | `align-items: baseline; align-content: stretch`                    |
 
 
 [Layout]: https://github.com/angular/flex-layout/blob/master/src/lib/flex/layout-align/layout-align.ts#L47
