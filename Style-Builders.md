@@ -100,4 +100,18 @@ export class CustomAlignStyleBuilder extends StyleBuilder {
 export class MyAppModule {}
 ```
 
+### Overriding Defaults
+
+It's now very simple to provide a new default value for directives. Simply create a style builder that calls the original, but with the new default.
+
+```ts
+@Injectable()
+export class CustomAlignStyleBuilder extends FlexAlignStyleBuilder { // <--- notice we extend the real style builder, not the abstract class
+  buildStyles(input: string): StyleDefinition {
+    input = input || NEW_DEFAULT;    // <--- set this here or in a const variable
+	return super.buildStyles(input); // now send this off to the main style builder for processing
+  }
+}
+```
+
 This feature provides developers with complete control to intercept and override or enhance injected styles.
