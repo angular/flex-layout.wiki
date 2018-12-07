@@ -16,7 +16,7 @@ FlexLayoutModule.withConfig({
     addFlexToParent       : true,
     disableVendorPrefixes : true
   }, 
-  [breakpoints]
+  breakpoints
 );
 ```
 
