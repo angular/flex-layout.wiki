@@ -1,4 +1,4 @@
-# Flex Layout
+# Angular Layout
 
 Angular Layout provides a sophisticated API using Flexbox, CSS Grid, and mediaQuery. This module provides Angular 
 developers with component layout features using a custom Layout API, mediaQuery observables, and injected DOM 
