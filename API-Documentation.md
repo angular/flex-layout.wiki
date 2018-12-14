@@ -1,45 +1,41 @@
 ## JavaScript API (Imperative)
 
-Most of the **@angular/flex-layout** functionality is provided via Directives used **declaratively** in template HTML. 
-There are three (3) programmatic features, however, that are published for programmatic usages:
+Most of the Angular Layout functionality is provided via Directives used **declaratively** in template HTML. 
+There are two (2) programmatic features, however, that are published for programmatic usages:
 
-* **[ObservableMedia](https://github.com/angular/flex-layout/wiki/ObservableMedia)**:  
-Injectable Observable used to subscribe to MediaQuery activation changes.
+* **[MediaObserver](https://github.com/angular/flex-layout/wiki/MediaObserver)**:  
+Injectable service used to subscribe to MediaQuery activation changes. You can access
+its observable through the `media$` property
 ```typescript
-import {ObservableMedia} from '@angular/flex-layout';
-constructor(public media: ObservableMedia ) { ... }
+import {MediaObserver} from '@angular/flex-layout';
+constructor(public mediaObserver: MediaObserver ) { 
+  mediaObserver.media$.subscribe(...);
+}
 ```
 
-* **[BREAKPOINTS](https://github.com/angular/flex-layout/wiki/BreakPoints)**:  
+* **[BREAKPOINT](https://github.com/angular/flex-layout/wiki/BreakPoints)**:  
 Injection token used to override or extend the default breakpoints with custom MediaQuery breakpoints.
 ```typescript
-import {BREAKPOINTS} from '@angular/flex-layout';
-providers: [{provide: BREAKPOINTS, useValue: MY_CUSTOM_BREAKPOINTS }]
-```
-
-* **[BaseDirectiveAdapter](https://github.com/angular/flex-layout/wiki/BaseDirectiveAdapter)**:  
-Adapter class useful to extend existing Directives with MediaQuery activation features.  
-```typescript
-import {NgClass} from '@angular/core';
-export class ClassDirective extends NgClass { ... }
+import {BREAKPOINT} from '@angular/flex-layout';
+providers: [{provide: BREAKPOINT, useValue: MY_CUSTOM_BREAKPOINTS, multi: true}]
 ```
 
 ## HTML API (Declarative)
 
-The features of Flex-Layout are best used declaratively in template HTML. This API has two (2) significant feature sets:
+The features of Angular Layout are best used declaratively in template HTML. This API has two (2) significant feature sets:
 
 * **[Static API](https://github.com/angular/flex-layout/wiki/Declarative-API-Overview)**: Summary of static API 
 features.
 * **[Responsive API](https://github.com/angular/flex-layout/wiki/Responsive-API)**: Introducing Responsive API and 
 BreakPoints details.
 
-As each directive (aka API) within **@angular/flex-layout** has its own constraints and options, 
+As each directive (aka API) within the library has its own constraints and options, 
 the links below should be used to navigate to the specific documentation pages for each directive
 
 
 ### Containers
 
-This API set applies flexbox CSS stylings for DOM **container elements** with 1 or more nested flex children:
+This API set applies CSS stylings for DOM **container elements** with 1 or more nested children:
 
 * [**fxLayout**](https://github.com/angular/flex-layout/wiki/fxLayout-API): 
 Defines the flow order of child items within a flexbox container
@@ -56,11 +52,45 @@ Defines how flexbox items are aligned according to both the main-axis and the cr
 ```html
 <div fxLayoutAlign="start stretch"></div>
 ```
-
+* **[gdAlignColumns](https://github.com/angular/flex-layout/wiki/gdAlignColumns-API)**:
+Aligns the items column-wise
+```html
+<div gdAlignColumns="start stretch"></div>
+```
+* **[gdAlignRows](https://github.com/angular/flex-layout/wiki/gdAlignRows-API)**:
+Aligns the items row-wise
+```html
+<div gdAlignRows="start stretch"></div>
+```
+* **[gdAreas](https://github.com/angular/flex-layout/wiki/gdAreas-API)**:
+Describes the areas the grid contains
+```html
+<div gdAreas="area1 | area2 | area3"></div>
+```
+* **[gdAuto](https://github.com/angular/flex-layout/wiki/gdAuto-API)**:
+Controls the auto placement for the grid
+```html
+<div gdAuto="row dense"></div>
+```
+* **[gdColumns](https://github.com/angular/flex-layout/wiki/gdColumns-API)**:
+Defines the line names and track sizing functions of the grid columns
+```html
+<div gdColumns="60px 60px"></div>
+```
+* **[gdRows](https://github.com/angular/flex-layout/wiki/gdRows-API)**:
+Defines the line names and track sizing functions of the grid rows
+```html
+<div gdRows="60px 60px"></div>
+```
+* **[gdGap](https://github.com/angular/flex-layout/wiki/gdGap-API)**:
+Defines the gap between grid items
+```html
+<div gdGap="60px 60px"></div>
+```
 
 ### Child Elements within Containers
 
-This API set applies flexbox CSS stylings for a DOM element nested within FlexBox DOM container:
+This API set applies CSS stylings for a DOM element nested within a DOM container:
 
 * **[fxFlex](https://github.com/angular/flex-layout/wiki/fxFlex-API)**: 
 This markup specifies the resizing of its host element within a flexbox container flow
@@ -86,6 +116,26 @@ Works like fxLayoutAlign, but applies only to a single flexbox item, instead of 
 Maximizes width and height of element in a layout container
 ```html
 <div fxFlexFill></div>
+```
+* **[gdArea](https://github.com/angular/flex-layout/wiki/gdArea-API)**:
+Marks the element as a CSS Grid area
+```html
+<div gdArea="area1"></div>
+```
+* **[gdColumn](https://github.com/angular/flex-layout/wiki/gdColumn-API)**:
+Specifies a grid item's size and location within the grid column
+```html
+<div gdColumn="1 / span 2"></div>
+```
+* **[gdRow](https://github.com/angular/flex-layout/wiki/gdRow-API)**:
+Specifies a grid item's size and location within the grid row
+```html
+<div gdRow="1 / span 2"></div>
+```
+* **[gdGridAlign](https://github.com/angular/flex-layout/wiki/gdRow-API)**:
+Aligns a grid item within its container element
+```html
+<div gdGridAlign="start stretch"></div>
 ```
 
 
