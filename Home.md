@@ -1,20 +1,20 @@
 # Flex Layout
 
-Angular Flex Layout provides a sophisticated layout API using FlexBox CSS + mediaQuery. This module provides Angular 
+Angular Layout provides a sophisticated API using Flexbox, CSS Grid, and mediaQuery. This module provides Angular 
 developers with component layout features using a custom Layout API, mediaQuery observables, and injected DOM 
-flexbox-2016 css stylings.  
+flexbox-2016 and CSS Grid stylings.  
 
-The Layout engine intelligently automates the process of applying appropriate FlexBox CSS to browser view hierarchies. 
+The Layout engine intelligently automates the process of applying appropriate CSS to browser view hierarchies. 
 This automation also addresses many of the complexities and workarounds encountered with the traditional, manual, 
 CSS-only application of Flexbox CSS. 
 
 ![css3-flexbox-model](https://cloud.githubusercontent.com/assets/210413/20034148/49a4fb62-a382-11e6-9822-42b90dec69be.jpg)
 
-Angular Flex Layout is a pure-Typescript Layout engine; unlike the pure CSS-only implementations published in other 
-Flexbox libraries and the JS+CSS implementation of AngularJS Material Layouts. 
+Angular Layout is a pure-Typescript Layout engine; unlike the pure CSS implementations published in other 
+Flexbox libraries and the JS+CSS implementation of AngularJS Material Layouts.
 
-* This implementation of Angular Flex Layouts is independent of Angular Material (v1 or v2).
-* This implementation is currently only available for Angular (v4.1 and higher) applications.
+* This implementation of Angular Layout is independent of Angular Material (v1 or v2)
+* This implementation is currently only available for Angular (v4.1 and higher) applications
 
 ### Featured Demo
 
