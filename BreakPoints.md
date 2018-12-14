@@ -1,38 +1,30 @@
-The token **BREAKPOINTS** is an injection token in **@angular/flex-layout** that is used to build a **Provider** for a 
-raw list of breakpoints.
+**BREAKPOINT** is an injection token in Angular Layout that is used to provide `n`-number of new breakpoints for use in templates. The value provided can be either a single `BreakPoint`, or an array of `BreakPoint`s.
 
 ```typescript
 import {InjectionToken, NgModule} from '@angular/core';
-import {BREAKPOINTS, DEFAULT_BREAKPOINTS} from '@angular/flex-layout';
+import {BREAKPOINTS, DEFAULT_BREAKPOINTS, FlexLayoutModule} from '@angular/flex-layout';
 
 export const BreakPointsProvider = { 
   provide: BREAKPOINTS,
-  useValue: DEFAULT_BREAKPOINTS
+  useValue: DEFAULT_BREAKPOINTS,
+  multi: true
 };
 
 @NgModule({
+  imports: [
+    ...
+    FlexLayoutModule,
+  ],
   providers: [
-    BreakPointsProvider,     // Supports developer overrides of list of known breakpoints
- // BreakPointRegistry,      // Registry of known/used BreakPoint(s)
- // MatchMedia,              // Low-level service to publish observables w/ window.matchMedia()
- // MediaMonitor,            // MediaQuery monitor service observes all known breakpoints
- // ObservableMediaProvider  // easy subscription injectable `media$` matchMedia observable
+    ...
+    BreakPointsProvider,
   ]
 })
-export class CoreModule {
+export class AppModule {
 }
 ```
 
-This provider is used to return a list to *all* known BreakPoint(s) and, in turn, this list is used internally to 
-register mediaQueries and announce mediaQuery activations.
-
-
-### Custom BreakPoints
-
-Using the **BREAKPOINT** (note: singular) `InjectionToken`, developers can add custom breakpoints or easily override 
-existing breakpoints. 
-
-For example to add mediaQueries that activate when printing:
+This is an example to add mediaQueries that activate when printing:
 
 ##### `custom-breakpoints.ts`
 
@@ -115,15 +107,15 @@ import {NgModule} from '@angular/core';
 import {FlexLayoutModule} from '@angular/flex-layout';
 
 @NgModule({
-	imports: [
-		...
-		FlexLayoutModule.withConfig({addOrientationBps: true}),
-	]
+  imports: [
+    ...
+    FlexLayoutModule.withConfig({addOrientationBps: true}),
+  ]
 })
 export class AppModule {}
 ```
 
-The default value for this breakpoint is false
+The default value for this value is false
 
 ### Custom Breakpoints and Directives
 
@@ -155,25 +147,14 @@ To enable these custom, **responsive selectors**, developers must **extend** the
 `LayoutDirective` as follows.
 
 ```typescript
-import {Directive, ElementRef, Input, Optional, Self, Inject, PLATFORM_ID} from '@angular/core';
-import {ShowHideDirective, MediaMonitor, negativeOf, SERVER_TOKEN} from '@angular/flex-layout';
+import {Directive} from '@angular/core';
+import {ShowHideDirective} from '@angular/flex-layout';
 
-@Directive({
-  selector: `[fxHide.xs.print]`
-})
+const selector = `[fxHide.xs.print]`;
+const inputs = ['fxHide.xs.print'];
+
+@Directive({selector, inputs})
 export class CustomShowHideDirective extends ShowHideDirective {
-  constructor(monitor: MediaMonitor,
-              @Optional() @Self() protected layout: LayoutDirective,
-              protected elRef: ElementRef,
-              protected styleUtils: StyleUtils,
-              @Inject(PLATFORM_ID) protected platformId: Object,
-              @Optional() @Inject(SERVER_TOKEN) protected serverModuleLoaded: boolean) {
-    super(monitor, layout, elRef, styleUtils, platformId, serverModuleLoaded);
-  }
-
-  @Input('fxHide.xs.print')
-  set hideXs(val) {
-    this._cacheInput("showXsPrint", negativeOf(val));
-  }
+  protected inputs = inputs;
 }
 ```
