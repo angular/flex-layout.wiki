@@ -1,4 +1,4 @@
-Responsive layouts in material design adapt to any possible screen size. Google's Material Design specifications 
+Responsive layouts in Material Design adapt to any possible screen size. Google's specifications 
 provide guidance that includes a flexible grid that ensures consistency across layouts, breakpoint details about how 
 content reflows on different screens, and a description of how an app can scale from small to extra-large screens.
 
@@ -6,17 +6,16 @@ content reflows on different screens, and a description of how an app can scale 
 
 ## Enhancing the Static API
 
-Developers should consult the **angular/flex-layout** 
+Developers should consult the
 [HTML Declarative API](https://github.com/angular/flex-layout/wiki/API-Documentation#html-api-declarative) for specific 
-Static API details, then simply extend the HTML  markup usages by adding the responsive suffixes (as discussed below)!
+Static API details, then simply extend the HTML markup usages by adding the responsive suffixes (as discussed below)!
 
-`@angular/flex-layout` will automatically handle all the details listening for mediaQuery activations and applying the 
-responsive values to the hosting DOM elements.
+Angular Layout will automatically handle all the details around listening for mediaQuery activations and applying the 
+responsive values to the host DOM elements.
 
 ## Responsive Features
 
-To extend the **@angular/flex-layout** 
-[static API](https://github.com/angular/flex-layout/wiki/Declarative-API-Overview) with responsive features, we will 
+To extend the [static API](https://github.com/angular/flex-layout/wiki/Declarative-API-Overview) with responsive features, we will 
 first associate specific breakpoint **aliases** with mediaQuery values. 
 
 ### MediaQueries and Aliases
@@ -40,12 +39,12 @@ We can associate breakpoints with mediaQuery definitions using breakpoint **alia
 | gt-sm | 'screen and (min-width: 960px)'                         |
 | gt-md | 'screen and (min-width: 1280px)'                        |
 | gt-lg | 'screen and (min-width: 1920px)'                        |
-<br/>
 
-If we combine the breakpoint `alias` with the Static Flex-Layout API, we can easily support Responsive breakpoints 
+
+If we combine the breakpoint `alias` with the static API, we can easily support responsive breakpoints 
 using a simple markup convention: 
 
-The `alias` is used as **suffix** extensions to the static API HTML markup!
+The `alias` is used as **suffix** extensions to the static API HTML markup:
 
 ```html
 <api>.<breakpoint alias>="<value>"
@@ -74,7 +73,7 @@ Below is an example usage of the Responsive Layout API:
 In the markup above the HTML API directives use both static values and expression bindings; where the values are 
 expressed as raw, percentage, or pixel values.
 
-> Note: numerica values not explicitly annotated as `px`, `vw`, or `vh` default to percentage values.
+> Note: numeric values not explicitly annotated as `px`, `vw`, or `vh` default to percentage values.
 
 ### Breakpoint Activation Fallback Algorithm
 
