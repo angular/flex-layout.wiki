@@ -1,4 +1,4 @@
-### Why choose Flex-Layout
+### Why choose Angular Layout
 
 Other Flexbox CSS libraries are implementations of:
 
