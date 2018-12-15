@@ -107,3 +107,12 @@ export class MyDemo implements OnInit {
   loadMobileContent() { /* .... */ }
 }
 ```
+
+### `MediaChange` class
+
+`MediaChange` is an object that contains details about a `mediaQuery` event. It has the following properties:
+
+* `matches` - whether the mediaQuery is currently activated, defaults to false
+* `mediaQuery` - e.g. (min-width: 600px) and (max-width: 959px), defaults to 'all'
+* `mqAlias` - e.g. gt-sm, md, gt-lg, defaults to ''
+* `suffix` - e.g. GtSM, Md, GtLg, defaults to ''
