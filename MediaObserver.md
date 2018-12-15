@@ -1,36 +1,31 @@
-The injectable **ObservableMedia** service will provide mediaQuery **activations** notifications for all 
+The injectable **`MediaObserver`** service will provide mediaQuery **activations** notifications for all 
 [registered BreakPoints](https://github.com/angular/flex-layout/wiki/Custom-Breakpoints). 
 
 This service is essentially an Observable that exposes both features to subscribe to mediaQuery
 changes and a validator method `.isActive()` to test if a mediaQuery (or alias) is
 currently active.
 
-> Only mediaChange activations (not deactivations) are announced by the ObservableMedia!
+> Only mediaChange activations (not deactivations) are announced by the `MediaObserver`!
 
 ----
 
 ### API Summary 
 
-The injectable **ObservableMedia** service has three (3) APIs:
+The injectable **`MediaObserver`** service has two (2) APIs:
 
-* `subscribe(): Subscription`
-* `asObservable(): Observable<MediaChange>`
+* `media$: Observable<MediaChange>`
 * `isActive(query: string): boolean`
 
 
 ----
 
-#### 1. **`ObservableMedia::subscribe()`**
+#### 1. **`MediaObserver::media$`**
 
 ```typescript
-subscribe(
-  next?: (value: MediaChange) => void,
-  error?: (error: any) => void,
-  complete?: () => void
-): Subscription;
+media$: Observable<MediaChange>
 ```
 
-Developers use Angular DI to inject a reference to the **ObservableMedia** service as a **constructor** parameter. 
+Developers use Angular DI to inject a reference to the **MediaObserver** service as a **constructor** parameter. 
 
 Shown below is the service injection and the subscription to the observable: to get programmatic notifications 
 regarding mediaQuery activations. 
@@ -38,7 +33,7 @@ regarding mediaQuery activations.
 ```typescript
 import {Component, OnDestroy} from '@angular/core';
 import {Subscription} from 'rxjs';
-import {MediaChange, ObservableMedia} from '@angular/flex-layout';
+import {MediaChange, MediaObserver} from '@angular/flex-layout';
 
 @Component({
    selector : 'responsive-component'
@@ -47,8 +42,8 @@ export class MyDemo implements OnDestroy {
   watcher: Subscription;
   activeMediaQuery = '';
 
-  constructor(media: ObservableMedia) {
-    this.watcher = media.subscribe((change: MediaChange) => {
+  constructor(mediaObserver: MediaObserver) {
+    this.watcher = mediaObserver.media$.subscribe((change: MediaChange) => {
       this.activeMediaQuery = change ? `'${change.mqAlias}' = (${change.mediaQuery})` : '';
       if ( change.mqAlias == 'xs') {
          this.loadMobileContent();
@@ -71,48 +66,7 @@ This class uses the BreakPoint Registry to inject alias information into the raw
 notification. For custom mediaQuery notifications, alias information will not be injected and
 those fields will be ''.
 
-> This method is useful when the developer is not interested in using RxJS operators (eg `.map()`, `.filter()`).
-
-#### 2. **`ObservableMedia::asObservable()`**
-
-
-```typescript
-asObservable(): Observable<MediaChange>
-```
-
-The **ObservableMedia** is not an actual **Observable**. It is a wrapper of an Observable used to publish additional 
-methods like `isActive(<alias>). 
-
-Use the `.asObservable()` accessor method to access the **Observable** and use **RxJS** operators; such as 
-`media.asObservable().filter(....)`.
-
-> Do not forget to **import** the specific RxJS operators you wish to use!
-
-
-```typescript
-import {Component} from '@angular/core';
-import {Subscription} from 'rxjs';
-import {filter} from 'rxjs/operators';
-
-import {MediaChange, ObservableMedia} from '@angular/flex-layout';
-
-@Component({
-   selector : 'responsive-component'
-})
-export class MyDemo {
-
-  constructor(media: ObservableMedia) {
-      media.asObservable()
-        .pipe(
-          filter((change: MediaChange) => change.mqAlias == 'xs')
-        ).subscribe(() => this.loadMobileContent() );
-  }
-
-  loadMobileContent() {  }
-}
-```
-
-#### 3. **`ObservableMedia::isActive()`**
+#### 2. **`MediaObserver::isActive()`**
 
 ```typescript
 isActive(query: string): boolean
@@ -129,7 +83,7 @@ For example:
 
 ```typescript
 import {Component, OnInit} from '@angular/core';
-import {MediaChange, ObservableMedia} from '@angular/flex-layout';
+import {MediaChange, MediaObserver} from '@angular/flex-layout';
 
 const PRINT_MOBILE = 'print and (max-width: 600px)';
 
@@ -142,10 +96,10 @@ const PRINT_MOBILE = 'print and (max-width: 600px)';
    `
 })
 export class MyDemo implements OnInit {
-  constructor(public media: ObservableMedia) { }
+  constructor(public mediaObserver: MediaObserver) { }
 
   ngOnInit() {
-    if (this.media.isActive('xs') && !this.media.isActive(PRINT_MOBILE)) {
+    if (this.mediaObserver.isActive('xs') && !this.mediaObserver.isActive(PRINT_MOBILE)) {
        this.loadMobileContent();
     }
   }
