@@ -27,13 +27,13 @@ The new command creates a project with a build system for your Angular app.
 ## Install Flex-Layout
 
 ```bash
-npm install @angular/flex-layout --save
+npm install @angular/flex-layout @angular/cdk --save
 ```
 
 >  This installs the most recent npm release of Flex-Layout.
 
 ```bash
-npm install angular/flex-layout-builds --save
+npm install angular/flex-layout-builds angular/cdk-builds --save
 ```
 
 > This installs a nightly build which incorporates the latest updates not yet published to NPM
@@ -62,6 +62,7 @@ System.config({
   map: {
     ...,
     '@angular/flex-layout': 'npm:@angular/flex-layout-builds/bundles/flex-layout.umd.js'
+    '@angular/cdk': 'npm:@angular/cdk-builds/bundles/cdk.umd.js'
   }
 });
 ```
