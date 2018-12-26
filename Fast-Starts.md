@@ -1,7 +1,7 @@
 ### NPM Install
 
 ```terminal
-npm install https://github.com/angular/flex-layout-builds --save
+npm install angular/flex-layout-builds angular/cdk-builds --save
 ```
 
 > Note: this installs a nightly build required for Angular 4.x; until Beta.9 is released.
@@ -51,7 +51,7 @@ System.config({
 If you are using the Angular CLI to bundle and serve your application (using `ng serve`), run the following command:
 
 ```terminal
-npm install angular/flex-layout-builds
+npm install angular/flex-layout-builds angular/cdk-builds
 ```
 
 Next, modify your `app.module.ts` to use the `FlexLayoutModule`:
