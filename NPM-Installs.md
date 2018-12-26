@@ -1,7 +1,7 @@
 ## Install Latest NPM Release
 
 ```bash
-npm install --save @angular/flex-layout@latest
+npm install --save @angular/flex-layout@latest @angular/cdk@latest
 ```
 
 > For recent fixes and code merges that have **not yet been released to NPM**, you should install from HEAD.
@@ -11,13 +11,13 @@ npm install --save @angular/flex-layout@latest
 You can install latest, nightly builds from master/HEAD using:
 
 ```bash
-npm install angular/flex-layout-builds --save
+npm install angular/flex-layout-builds angular/cdk-builds --save
 ```
 
 or 
 
 ```bash
-yarn add angular/flex-layout-builds --save
+yarn add angular/flex-layout-builds angular/cdk-builds --save
 ```
 
 ----
