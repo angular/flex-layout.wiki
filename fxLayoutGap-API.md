@@ -84,6 +84,7 @@ the child item sizes (using fxFlex).
       <button md-button>Proximo</button>
     </md-card-actions>
 </md-card>
+```
 
 ## Grid Mode
 
