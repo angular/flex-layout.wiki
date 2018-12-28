@@ -1,5 +1,7 @@
 The [**fxLayoutGap** directive](https://github.com/angular/flex-layout/blob/master/src/lib/flex/layout-gap/layout-gap.ts#L38) 
-should be used on to specify margin gaps on children within a flexbox container (e.g. nested within a fxLayout container).
+should be used on to specify margin gaps on children within a flexbox container (e.g. nested within a fxLayout container). There is a secondary mode to enable a gutter system with a margin applied on the host element.
+
+## Default Mode
 
 * `margin-right` used when the parent container `flex-direction` == "row" 
 * `margin-bottom` used when the parent container `flex-direction` == "column" 
@@ -7,7 +9,7 @@ should be used on to specify margin gaps on children within a flexbox container 
 > Note that the last child item will **NOT** have a margin gap specified; only the inside gaps are specified. Additionally, 
 `fxLayoutGap` does not respond to reveresed flow directions: `column-reverse` or `row-reverse` are used.
 
-## Examples:
+### Examples:
 
 #### Flex-Direction: Row
 
@@ -83,4 +85,16 @@ the child item sizes (using fxFlex).
     </md-card-actions>
 </md-card>
 
+## Grid Mode
 
+To use `fxLayoutGap` with a gutter system, simply append the suffix `grid` to any `fxLayoutGap` value. For instance:
+
+```html
+<div fxLayoutGap="16px grid">
+  <div>Section 1</div>
+  <div>Section 2</div>
+  <div>Section 3</div>
+</div>
+```
+
+This creates a gutter system by applying a margin to the host element and an inverse padding to each child. Other than this change, it works exactly as the default mode. It also takes flex-order and hidden elements into account, and has the same responsive abilities as the default mode.
