@@ -77,9 +77,9 @@ expressed as raw, percentage, or pixel values.
 
 ### Breakpoint Activation Fallback Algorithm
 
-When a breakpoint is activated and the hosting element does NOT have a responsive API defined for the newly activated 
-breakpoint, the Flex-Layout responsive engine uses a **fallback, descending-scan** algorithm to determine the 
-replacement activation value.
+When a breakpoint is activated and the hosting element does NOT have a responsive API defined for the newly activated breakpoint, the Flex-Layout responsive engine uses a **fallback, descending-scan** algorithm to determine the replacement activation value. The algorithm uses breakpoint priorities to sort activate breakpoints by descending-priority.
+
+<img width="960" alt="screen shot 2019-01-01 at 7 01 11 pm" src="https://user-images.githubusercontent.com/210413/50577888-a6523780-0df7-11e9-8b55-fcc4902fbfa4.png">
 
 This algorithm searches:
 
@@ -120,3 +120,8 @@ When the activated breakpoint is:
 * `md`, then *fallback* to 'gt-sm' so the **div** sizing is 100%
 * `sm`, then *fallback* to the default fxFlex="50%"; so the **div** sizing is 50% 
 * `xs`, then *fallback* to the default fxFlex="50%"; so the **div** sizing is 50% 
+
+##### Example #3
+
+
+<img width="887" alt="screen shot 2019-01-01 at 7 00 56 pm" src="https://user-images.githubusercontent.com/210413/50577889-a6523780-0df7-11e9-8a5d-861a4c92655c.png">
