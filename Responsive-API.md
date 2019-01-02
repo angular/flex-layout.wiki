@@ -83,11 +83,13 @@ When a breakpoint is activated and the hosting element does NOT have a responsiv
 
 This algorithm searches:
 
-* For non-overlapping breakpoints: the search scans from smallest-to-largest breakpoint range (highest priority to lowest priority) to find the closest, matching activation value.
+* For non-overlapping breakpoints: the search scans from smallest-to-largest breakpoint range  to find the closest, matching activation value.
   * (**`xs`**, **`sm`**, **`md`**, **`lg`**, **`xl`**)
-* For overlapping breakpoints: the search scans from smallest-to-largest breakpoint range to find the closest, matching activation value.
-  * (**`gt-lg`**, **`gt-md`**, **`gt-sm`**, **`gt-xs`**); where **`gt-xs`** is the largest range.
-  * (**`lt-xl`**, **`lt-lg`**, **`lt-md`**, **`lt-sm`**); where **`lt-xl`** is the largest range
+* For overlapping breakpoints: the search scans from largest-to-smallest breakpoint range to find the closest, matching activation value.
+  * (**`gt-xs`**, **`gt-sm`**, **`gt-md`**, **`gt-lg`**); where **`gt-xs`** is the largest range.
+  * (**`lt-sm`**, **`lt-md`**, **`lt-lg`**, **`lt-xl`**); where **`lt-xl`** is the largest range
+
+> Developers should consider (highest priority to lowest priority) equates to (smallest range to largest range).
 
 Consider the following responsive markup examples:
 
