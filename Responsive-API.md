@@ -85,9 +85,9 @@ This algorithm searches:
 
 * For non-overlapping breakpoints: the search scans from smallest-to-largest breakpoint range  to find the closest, matching activation value.
   * (**`xs`**, **`sm`**, **`md`**, **`lg`**, **`xl`**)
-* For overlapping breakpoints: the search scans from largest-to-smallest breakpoint range to find the closest, matching activation value.
-  * (**`gt-xs`**, **`gt-sm`**, **`gt-md`**, **`gt-lg`**); where **`gt-xs`** is the largest range.
+* For overlapping breakpoints: the search scans from smallest-to-largest breakpoint range to find the closest, matching activation value.
   * (**`lt-sm`**, **`lt-md`**, **`lt-lg`**, **`lt-xl`**); where **`lt-xl`** is the largest range
+  * (**`gt-xs`**, **`gt-sm`**, **`gt-md`**, **`gt-lg`**); where **`gt-xs`** is the largest range.
 
 > Developers should consider (highest priority to lowest priority) equates to (smallest range to largest range).
 
