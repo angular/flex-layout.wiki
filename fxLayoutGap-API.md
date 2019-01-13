@@ -99,3 +99,5 @@ To use `fxLayoutGap` with a gutter system, simply append the suffix `grid` to an
 ```
 
 This creates a gutter system by applying a margin to the host element and an inverse padding to each child. Other than this change, it works exactly as the default mode. It also takes flex-order and hidden elements into account, and has the same responsive abilities as the default mode.
+
+Please note that unlike the standard gap functionality, `fxLayoutGap` with the `grid` keyword applies a padding to each child element to add the gutter, in addition to the margin on the host element.
