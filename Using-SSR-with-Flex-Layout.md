@@ -7,25 +7,36 @@ Developers should see the Universal Demo app source for details:
 
 >  The `app.server.module` uses the *FlexLayoutServerModule* (instead of the FlexLayoutModule). 
 
-The *FlexLayoutServerModule* entrypoint consolidates the logic for running Flex Layout on the server. Because SSR usings uses Node.js APIs, the FlexLayoutServerModule must be segmented into a server-only bundle. 
+The *FlexLayoutServerModule* entrypoint consolidates the logic for running Flex Layout on the server. Because SSR uses Node.js APIs, the FlexLayoutServerModule must be segmented into a server-only bundle. 
 
 > This also helps avoid including server code in the browser bundle.
 
-The `FlexLayoutServerModule`, can be imported into a server modulefile, e.g. `app.server.module.ts` as follows: 
+The `FlexLayoutServerModule`, can be imported into a server module file, e.g. `app.server.module.ts` as follows: 
 
 ```typescript
 import {NgModule} from '@angular/core';
 import {FlexLayoutServerModule} from '@angular/flex-layout/server';
 
-@NgModule(({
+@NgModule({
   imports: [
     ... other imports here
     FlexLayoutServerModule,
   ]
-}))
+})
 export class AppServerModule {}
 ```
 
-This module - in addition to handling all of the style processing/rendering before the Angular app is
-bootstrapped on the server - also substitutes the version of `MatchMedia` with a server-compatible
-implementation called `ServerMatchMedia`.
+Please note that by default, no other breakpoint activations will take place on the
+server (because there is no concept of browser window size). If a user wishes to have certain
+activations take place (for `MediaObserver` behavior, for instance), they can specify it in
+the main configuration as follows:
+
+```ts
+@NgModule({
+  imports: [
+	... other imports here
+	FlexLayoutModule.withConfig({serverBreakpoints: ['xs', 'lt-md']})
+  ]
+})
+export class AppModule {}
+```
