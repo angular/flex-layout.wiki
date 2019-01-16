@@ -35,7 +35,7 @@ the main configuration as follows:
 @NgModule({
   imports: [
 	... other imports here
-	FlexLayoutModule.withConfig({serverBreakpoints: ['xs', 'lt-md']})
+	FlexLayoutModule.withConfig({ssrObserveBreakpoints: ['xs', 'lt-md']})
   ]
 })
 export class AppModule {}
