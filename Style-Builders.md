@@ -78,9 +78,9 @@ For instance, to override the StyleBuilder for `fxFlexAlign`:
 ```ts
 import { Injectable, NgModule } from '@angular/core';
 import {
-  StyleBuilder, 
-  StyleDefinition
-  FlexAlignStyleBuilder, 
+  StyleBuilder,
+  StyleDefinition,
+  FlexAlignStyleBuilder,
 } from '@angular/flex-layout';
 
 @Injectable()
