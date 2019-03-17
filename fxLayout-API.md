@@ -47,6 +47,19 @@ By default, flex items will not wrap in their container. Formerly published as d
 
 Note: when using `wrap`, developers must **first** specify the layout direction.
 
+### fxLayout + inline
+
+There are some instances where developers want to use the `inline-flex` CSS `display` property, instead of the default. Angular Layout provides this option by accepting a secondary argument to the `fxLayout` directive as follows:
+
+```html
+<div fxLayout="row inline">
+  <div>1. One</div> <div>2. Two</div> <div>3. Three</div> <div>4. Four</div>
+</div>
+```
+
+Note: when using `inline`, developers must **first** specify the layout direction.
+
+
 ### fxLayout Side-Effects
 
 Changes to the fxLayout value will cause the following directives to update and modify their element stylings:
