@@ -23,7 +23,7 @@ child elements in those containers.
 |  [`fxLayoutGap`][fxLayoutGap]     | % \|  px \|  vw \|  vh     |                               |     
 | [`gdAlignColumns`][gdAlignColumns] | `<main-axis>  <cross-axis>` | main-axis: `start \| center \| end \| space-around \| space-between \| space-evenly \| stretch`; cross-axis: `start \| center \| end \| stretch`          | `gdInline` for inline-grid |
 | [`gdAlignRows`][gdAlignRows]    | `<main-axis>  <cross-axis>` | main-axis: `start \| center \| end \| space-around \| space-between \| space-evenly \| stretch`; cross-axis: `start \| center \| end \| stretch`    | `gdInline` for inline-grid |
-| [`gdAreas`][gdAreas]        | names separated by `\|`, e.g. `gdAreas="area1 | area2 | area3" | `gdInline` for inline-grid |
+| [`gdAreas`][gdAreas]        | names separated by `\|`, e.g. `gdAreas="area1 | area2 | area3"` | `gdInline` for inline-grid |
 | [`gdAuto`][gdAuto]         | `row \| column \| dense \| row dense \| column dense`         | `gdInline` for inline-grid |
 | [`gdColumns`][gdColumns]      | any valid input for `grid-template-columns`                   | `gdInline` for inline-grid<br>`!` at the end means `grid-auto-columns` |
 | [`gdRows`][gdRows]         | any valid input `grid-template-rows`                      | `gdInline` for inline-grid<br>`!` at the end means `grid-auto-rows`  |
