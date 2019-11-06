@@ -1,6 +1,6 @@
 ## Getting your environment set up
 
-1. Make sure you have `node` installed with a version at _least_ 8.9.1
+1. Make sure you have `node` installed with a version at _least_ 12.x
 2. Run `npm install -g gulp` to install `gulp`
 3. Fork the `angular/flex-layout` repo
 4. Clone your fork.
