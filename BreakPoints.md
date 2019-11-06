@@ -35,7 +35,8 @@ const PRINT_BREAKPOINTS = [{
   alias: 'xs.print',
   suffix: 'XsPrint',
   mediaQuery: 'print and (max-width: 297px)',
-  overlapping: false
+  overlapping: false,
+  priority: 1001 // Needed if overriding the default print breakpoint
 }];
 
 export const CustomBreakPointsProvider = { 
