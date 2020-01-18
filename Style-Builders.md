@@ -93,8 +93,10 @@ export class CustomAlignStyleBuilder extends StyleBuilder {
 @NgModule({
   ...,
   providers: [
-    provide : FlexAlignStyleBuilder,    // when default is requested
-    useClass: CustomAlignStyleBuilder  // provide instead custom builder
+    {
+		provide : FlexAlignStyleBuilder,    // when default is requested
+    	useClass: CustomAlignStyleBuilder  // provide instead custom builder
+	}
   ]
 })
 export class MyAppModule {}
