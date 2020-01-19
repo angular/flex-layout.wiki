@@ -90,7 +90,7 @@ const PRINT_MOBILE = 'print and (max-width: 600px)';
 @Component({
    selector : 'responsive-component',
    template: `
-      <div class="ad-content" *ngIf="media.isActive('xs')">
+      <div class="ad-content" *ngIf="mediaObserver.isActive('xs')">
         Only shown if on mobile viewport sizes
       </div>
    `
