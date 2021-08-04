@@ -1,118 +1,149 @@
-The injectable **`MediaObserver`** service will provide mediaQuery **activations** notifications for all 
-[registered BreakPoints](https://github.com/angular/flex-layout/wiki/Custom-Breakpoints). 
+The injectable **MediaObserver** service will provide mediaQuery **activations** notifications for all
+[registered BreakPoints](https://github.com/angular/flex-layout/wiki/Custom-Breakpoints).
 
 This service is essentially an Observable that exposes both features to subscribe to mediaQuery
 changes and a validator method `.isActive()` to test if a mediaQuery (or alias) is
 currently active.
 
-> Only mediaChange activations (not deactivations) are announced by the `MediaObserver`!
+> Only mediaChange activations (not deactivations) are announced by the MediaObserver
 
-----
+---
 
-### API Summary 
+### API Summary
 
-The injectable **`MediaObserver`** service has two (2) APIs:
+The injectable **MediaObserver** service has two (2) APIs:
 
-* `media$: Observable<MediaChange>`
-* `isActive(query: string): boolean`
+- `asObservable(): Observable<MediaChange>`
+- `isActive(query: string): boolean`
 
+---
 
-----
+#### 1. **`MediaObserver::asObservable`**
 
-#### 1. **`MediaObserver::media$`**
+Developers use Angular DI to inject a reference to the **MediaObserver** service as a **constructor** parameter.
+
+The **MediaObserver** is not an actual **Observable**. It is a wrapper of an Observable used to publish additional methods like `isActive(<alias>).
 
 ```typescript
-media$: Observable<MediaChange>
+asObservable(): Observable<MediaChange>
 ```
 
-Developers use Angular DI to inject a reference to the **MediaObserver** service as a **constructor** parameter. 
+Use the `.asObservable()` accessor method to access the **Observable** and use **RxJS** operators; such as `media.asObservable().filter(....)`.
 
-Shown below is the service injection and the subscription to the observable: to get programmatic notifications 
-regarding mediaQuery activations. 
+> Do not forget to **import** the specific RxJS operators you wish to use!
 
 ```typescript
-import {Component, OnDestroy} from '@angular/core';
-import {Subscription} from 'rxjs';
-import {MediaChange, MediaObserver} from '@angular/flex-layout';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MediaChange, MediaObserver } from '@angular/flex-layout';
+import { Subscription } from 'rxjs';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
-   selector : 'responsive-component'
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css'],
 })
-export class MyDemo implements OnDestroy {
-  watcher: Subscription;
-  activeMediaQuery = '';
+export class AppComponent implements OnInit, OnDestroy {
+  constructor(private mediaObserver: MediaObserver) {}
+  private mediaSubscription: Subscription;
+  private activeMediaQuery = '';
 
-  constructor(mediaObserver: MediaObserver) {
-    this.watcher = mediaObserver.media$.subscribe((change: MediaChange) => {
-      this.activeMediaQuery = change ? `'${change.mqAlias}' = (${change.mediaQuery})` : '';
-      if ( change.mqAlias == 'xs') {
-         this.loadMobileContent();
-      }
-    });
+  ngOnInit(): void {
+    this.mediaSubscription = this.mediaObserver
+      .asObservable()
+      .subscribe((change) => {
+        change.forEach((item) => {
+          this.activeMediaQuery = item
+            ? `'${item.mqAlias}' = (${item.mediaQuery})`
+            : '';
+          if (item.mqAlias === 'xs') {
+            this.loadMobileContent();
+          }
+          console.log('activeMediaQuery', this.activeMediaQuery);
+        });
+      });
   }
 
-  ngOnDestroy() {
-    this.watcher.unsubscribe();
-  }
-
-  loadMobileContent() { 
+  loadMobileContent() {
     // Do something special since the viewport is currently
-    // using mobile display sizes
+    // using mobile display sizes.
+  }
+
+  ngOnDestroy(): void {
+    this.mediaSubscription.unsubscribe();
   }
 }
 ```
 
 This class uses the BreakPoint Registry to inject alias information into the raw MediaChange
 notification. For custom mediaQuery notifications, alias information will not be injected and
-those fields will be ''.
+those fields will be an empty string [''].
 
-#### 2. **`MediaObserver::isActive()`**
+> This method is useful when the developer is not interested in using RxJS operators (eg `.map()`, `.filter()`).
+
+#### 2. **`MediaObserver::asObservable()`**
+
+```typescript
+import { Component } from '@angular/core';
+import { Subscription } from 'rxjs/Subscription';
+import { filter } from 'rxjs/operators/filter';
+
+import { MediaChange, MediaObserver } from '@angular/flex-layout';
+
+@Component({
+  selector: 'responsive-component',
+})
+export class MyDemo {
+  constructor(media: MediaObserver) {
+    media
+      .asObservable()
+      .pipe(filter((change: MediaChange[]) => change[0].mqAlias == 'xs'))
+      .subscribe(() => {
+        this.loadMobileContent();
+      });
+
+  loadMobileContent() {}
+}
+```
+
+#### 3. **`MediaObserver::isActive()`**
 
 ```typescript
 isActive(query: string): boolean
 ```
 
-This method is useful both for expressions in component templates and in component imperative logic. The query can be 
-an alias or a mediaQuery. 
+This method is useful both for expressions in component templates and in component imperative logic. The query can be an alias or a mediaQuery.
 
 For example:
 
-* `print and (max-width: 600px)` is a mediaQuery for printing with mobile viewport sizes.
-* `xs` is an alias associated with the mediaQuery for mobile viewport sizes.
-
+- `print and (max-width: 600px)` is a mediaQuery for printing with mobile viewport sizes.
+- `xs` is an alias associated with the mediaQuery for mobile viewport sizes.
 
 ```typescript
-import {Component, OnInit} from '@angular/core';
-import {MediaChange, MediaObserver} from '@angular/flex-layout';
+import { Component, OnInit } from '@angular/core';
+import { MediaChange, MediaObserver } from '@angular/flex-layout';
 
 const PRINT_MOBILE = 'print and (max-width: 600px)';
 
 @Component({
-   selector : 'responsive-component',
-   template: `
-      <div class="ad-content" *ngIf="mediaObserver.isActive('xs')">
-        Only shown if on mobile viewport sizes
-      </div>
-   `
+  selector: 'responsive-component',
+  template: `
+    <div class="ad-content" *ngIf="media.isActive('xs')">
+      Only shown if on mobile viewport sizes
+    </div>
+  `,
 })
 export class MyDemo implements OnInit {
-  constructor(public mediaObserver: MediaObserver) { }
+  constructor(public media: MediaObserver) {}
 
   ngOnInit() {
-    if (this.mediaObserver.isActive('xs') && !this.mediaObserver.isActive(PRINT_MOBILE)) {
-       this.loadMobileContent();
+    if (this.media.isActive('xs') && !this.media.isActive(PRINT_MOBILE)) {
+      this.loadMobileContent();
     }
   }
 
-  loadMobileContent() { /* .... */ }
+  loadMobileContent() {
+    /* .... */
+  }
 }
 ```
-
-### `MediaChange` class
-
-`MediaChange` is an object that contains details about a `mediaQuery` event. It has the following properties:
-
-* `matches` - whether the mediaQuery is currently activated, defaults to false
-* `mediaQuery` - e.g. (min-width: 600px) and (max-width: 959px), defaults to 'all'
-* `mqAlias` - e.g. gt-sm, md, gt-lg, defaults to ''
-* `suffix` - e.g. GtSM, Md, GtLg, defaults to ''
