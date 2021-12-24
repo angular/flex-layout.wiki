@@ -8,8 +8,8 @@ Injectable service used to subscribe to MediaQuery activation changes. You can a
 its observable through the `media$` property
 ```typescript
 import {MediaObserver} from '@angular/flex-layout';
-constructor(public mediaObserver: MediaObserver ) { 
-  mediaObserver.media$.subscribe(...);
+constructor(public mediaObserver: MediaObserver) { 
+  mediaObserver.asObservable().subscribe(...);
 }
 ```
 
